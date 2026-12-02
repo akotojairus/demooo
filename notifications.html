@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | CourtTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <div>
+                <h1>CourtTrack</h1>
+                <p>Public Court Scheduling and Reservation Management</p>
+            </div>
+        </div>
+        <p class="intro">Open to everyone. Check court availability and submit a reservation request online.</p>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="reserve.html">Reserve</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="staff-login.html">Staff Login</a>
+    </nav>
+
+    <main>
+        <section class="panel">
+            <p class="eyebrow">UPDATES</p>
+            <h2>My Notifications</h2>
+            <p class="muted">Enter the contact number used when you submitted your reservation. Only updates linked to that number will be displayed.</p>
+
+            <div class="search-row">
+                <label for="notifications-contact">Contact number</label>
+                <div class="search-controls">
+                    <input id="notifications-contact" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX">
+                    <button id="lookup-notifications-button" type="button">Find notifications</button>
+                </div>
+            </div>
+
+            <div id="notification-list" class="notifications-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CourtTrack | Public Court Reservation</p>
+        <p class="small">Academic project prototype</p>
+    </footer>
+</body>
+</html>

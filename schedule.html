@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule | CourtTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <div>
+                <h1>CourtTrack</h1>
+                <p>Public Court Scheduling and Reservation Management</p>
+            </div>
+        </div>
+        <p class="intro">Open to everyone. Check court availability and submit a reservation request online.</p>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="reserve.html">Reserve</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="staff-login.html">Staff Login</a>
+    </nav>
+
+    <main>
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AVAILABILITY</p>
+                    <h2>Court Schedule</h2>
+                </div>
+                <div class="inline-field">
+                    <label for="schedule-date">Choose date</label>
+                    <input type="date" id="schedule-date">
+                </div>
+            </div>
+
+            <div class="inline-field schedule-court">
+                <label for="schedule-court-select">Court</label>
+                <select id="schedule-court-select"></select>
+            </div>
+
+            <div id="schedule-view" class="schedule-view" aria-live="polite"></div>
+
+            <p class="legend">
+                <span class="dot available"></span> Available
+                <span class="dot booked"></span> Booked
+                <span class="dot blocked"></span> Facility activity
+            </p>
+
+            <p class="muted small">Pending requests also temporarily hold the selected time until reviewed.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CourtTrack | Public Court Reservation</p>
+        <p class="small">Academic project prototype</p>
+    </footer>
+</body>
+</html>

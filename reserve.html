@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve a Court | CourtTrack</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <div>
+                <h1>CourtTrack</h1>
+                <p>Public Court Scheduling and Reservation Management</p>
+            </div>
+        </div>
+
+        <p class="intro">
+            Open to everyone. Check court availability and submit a reservation request online.
+        </p>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="reserve.html">Reserve</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="staff-login.html">Staff Login</a>
+    </nav>
+
+    <main>
+        <section class="panel">
+
+            <p class="eyebrow">PUBLIC USER PORTAL</p>
+
+            <h2>Reserve a Court</h2>
+
+            <p class="muted">
+                Enter your details and preferred schedule. Your request will be marked as Pending.
+            </p>
+
+            <form id="reservation-form">
+
+                <fieldset>
+                    <legend>User Information</legend>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="full-name">Full name *</label>
+                            <input
+                                autocomplete="name"
+                                id="full-name"
+                                maxlength="100"
+                                name="fullName"
+                                required
+                                type="text">
+                        </div>
+
+                        <div>
+                            <label for="contact">Contact number *</label>
+                            <input
+                                id="contact"
+                                inputmode="numeric"
+                                maxlength="11"
+                                name="contact"
+                                pattern="09[0-9]{9}"
+                                placeholder="09XXXXXXXXX"
+                                required
+                                type="tel">
+                        </div>
+
+                        <div>
+                            <label for="email">Email</label>
+                            <input
+                                autocomplete="email"
+                                id="email"
+                                maxlength="120"
+                                name="email"
+                                type="email">
+                        </div>
+
+                        <div>
+                            <label for="address">Address *</label>
+                            <input
+                                id="address"
+                                maxlength="180"
+                                name="address"
+                                required
+                                type="text">
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Reservation Details</legend>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="court-id">Court *</label>
+                            <select id="court-id" required>
+                                <option value="">Select a court</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="purpose">Purpose *</label>
+                            <select id="purpose" required>
+                                <option value="">Select purpose</option>
+                                <option value="Basketball">Basketball</option>
+                                <option value="Volleyball">Volleyball</option>
+                                <option value="Badminton">Badminton</option>
+                                <option value="Zumba">Zumba</option>
+                                <option value="Tournament">Tournament</option>
+                                <option value="Private Event">Private Event</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="date">Preferred date *</label>
+                            <input id="date" required type="date">
+                        </div>
+
+                        <div>
+                            <label for="starttime">Start time *</label>
+                            <select id="starttime" required>
+                                <option value="">Select start time</option>
+                                <option value="06:00">6:00 AM</option>
+                                <option value="07:00">7:00 AM</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="duration">Duration *</label>
+                            <select id="duration" name="duration" required>
+                                <option value="">Select duration</option>
+                                <option value="60">1 hour</option>
+                                <option value="120">2 hours</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="players">Number of players</label>
+                            <input
+                                id="players"
+                                max="30"
+                                min="1"
+                                type="number"
+                                value="1">
+                        </div>
+
+                    </div>
+
+                    <div class="full-width">
+                        <label for="notes">Additional notes</label>
+                        <textarea id="notes" maxlength="500" rows="3"></textarea>
+                    </div>
+
+                    <label class="check-line">
+                        <input id="agreement" required type="checkbox">
+                        I confirm that the information I provided is correct and I agree to follow the court rules.
+                    </label>
+
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit">Submit reservation</button>
+                    <button class="secondary" type="reset">Reset</button>
+                </div>
+
+                <p class="form-message" id="reservation-message" role="status"></p>
+
+            </form>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CourtTrack | Public Court Reservation</p>
+        <p class="small">Academic project prototype</p>
+    </footer>
+
+</body>
+</html>

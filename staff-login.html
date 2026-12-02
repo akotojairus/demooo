@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Login | CourtTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <div>
+                <h1>CourtTrack</h1>
+                <p>Public Court Scheduling and Reservation Management</p>
+            </div>
+        </div>
+        <p class="intro">Open to everyone. Check court availability and submit a reservation request online.</p>
+    </header>
+
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="reserve.html">Reserve</a>
+        <a href="my-requests.html">My Requests</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="staff-login.html">Staff Login</a>
+    </nav>
+
+    <main>
+        <section class="panel auth-panel">
+            <p class="eyebrow">STAFF PORTAL</p>
+            <h2>Staff Login</h2>
+            <p class="muted">Authorized staff access only.</p>
+
+            <form id="login-form" class="compact-form">
+                <label for="username">Username</label>
+                <input id="username" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+
+                <button type="submit">Log in</button>
+                <p id="login-message" class="form-message" role="alert"></p>
+            </form>
+
+            <p class="notice">
+                <strong>Demo credentials</strong><br>
+                Username: admin<br>
+                Password: admin123
+            </p>
+
+            <p class="small muted">These demo credentials are visible in the project code. Do not use this login for real personal or payment data.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CourtTrack | Public Court Reservation</p>
+        <p class="small">Academic project prototype</p>
+    </footer>
+</body>
+</html>

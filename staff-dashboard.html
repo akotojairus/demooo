@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | CourtTrack</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">CT</span>
+            <div>
+                <h1>CourtTrack</h1>
+                <p>Public Court Scheduling and Reservation Management</p>
+            </div>
+        </div>
+
+        <p class="intro">
+            Open to everyone. Check court availability and submit a reservation request online.
+        </p>
+    </header>
+
+    <nav class="main-nav">
+        <a href="staff-dashboard.html">Dashboard</a>
+        <a href="index.html">Public Website</a>
+        <button id="logout-button" class="nav-button" type="button">Log out</button>
+    </nav>
+
+    <main>
+        <section class="panel admin-panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">COURT STAFF</p>
+                    <h2>Management Dashboard</h2>
+                </div>
+
+                <span class="demo-tag">DEMO MODE</span>
+            </div>
+
+            <p class="notice">
+                <strong>Important:</strong>
+                Demo only: information is stored in this browser. This login is not secure authentication and the system is not connected to a shared database.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <article class="subpanel">
+                    <h3>Appointments</h3>
+                    <div class="table-wrap" id="appointment-list"></div>
+                </article>
+
+                <article class="subpanel">
+                    <h3>Registered Users</h3>
+                    <div class="table-wrap" id="user-list"></div>
+                </article>
+
+                <article class="subpanel">
+                    <h3>Staff</h3>
+
+                    <form class="compact-form" id="staff-form">
+
+                        <label for="staff-name">Staff name</label>
+                        <input id="staff-name" maxlength="100" required>
+
+                        <label for="staff-contact">Contact number</label>
+                        <input id="staff-contact" maxlength="11"
+                            pattern="09[0-9]{9}" required>
+
+                        <label for="staff-position">Position</label>
+                        <select id="staff-position">
+                            <option>Staff</option>
+                            <option>Administrator</option>
+                        </select>
+
+                        <label for="staff-username">Username</label>
+                        <input id="staff-username" maxlength="40" required>
+
+                        <button type="submit">Add staff</button>
+                    </form>
+
+                    <div class="table-wrap" id="staff-list"></div>
+                </article>
+
+                <article class="subpanel">
+                    <h3>Courts</h3>
+
+                    <form class="compact-form" id="court-form">
+
+                        <label for="court-name">Court name</label>
+                        <input id="court-name" maxlength="80" required>
+
+                        <label for="court-location">Location</label>
+                        <input id="court-location" maxlength="120" required>
+
+                        <label for="court-capacity">Capacity</label>
+                        <input id="court-capacity" max="500" min="1"
+                            required type="number">
+
+                        <button type="submit">Add court</button>
+                    </form>
+
+                    <div class="table-wrap" id="court-list"></div>
+                </article>
+
+                <article class="subpanel">
+                    <h3>Record Payment</h3>
+
+                    <form class="compact-form" id="payment-form">
+
+                        <label for="payment-appointment">Appointment</label>
+                        <select id="payment-appointment" required></select>
+
+                        <label for="payment-amount">Amount (₱)</label>
+                        <input id="payment-amount" min="0"
+                            required step="0.01" type="number">
+
+                        <label for="payment-method">Payment method</label>
+                        <select id="payment-method">
+                            <option>Cash</option>
+                            <option>GCash</option>
+                            <option>Bank Transfer</option>
+                            <option>None</option>
+                        </select>
+
+                        <label for="payment-status">Payment status</label>
+                        <select id="payment-status">
+                            <option>Unpaid</option>
+                            <option>Paid</option>
+                            <option>Partially Paid</option>
+                        </select>
+
+                        <button type="submit">Save payment record</button>
+                    </form>
+
+                    <div class="table-wrap" id="payment-list"></div>
+                </article>
+
+                <article class="subpanel">
+                    <h3>Schedule Slot / Activity</h3>
+
+                    <form class="compact-form" id="block-form">
+
+                        <label for="block-court">Court</label>
+                        <select id="block-court" required></select>
+
+                        <label for="block-date">Date</label>
+                        <input id="block-date" required type="date">
+
+                        <label for="block-start">Start time</label>
+                        <select id="block-start" required>
+                            <option value="">Select start time</option>
+                            <option value="06:00">6:00 AM</option>
+                            <option value="07:00">7:00 AM</option>
+                            <option value="08:00">8:00 AM</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+
+                        <label for="block-duration">Duration</label>
+                        <select id="block-duration" required>
+                            <option value="60">1 hour</option>
+                            <option value="120">2 hours</option>
+                        </select>
+
+                        <label for="block-reason">Activity / reason</label>
+                        <input id="block-reason" maxlength="100"
+                            placeholder="Facility activity" required>
+
+                        <button type="submit">Block schedule slot</button>
+
+                    </form>
+
+                    <div class="table-wrap" id="blocked-list"></div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 CourtTrack | Public Court Reservation</p>
+        <p class="small">Academic project prototype</p>
+    </footer>
+
+</body>
+</html>
